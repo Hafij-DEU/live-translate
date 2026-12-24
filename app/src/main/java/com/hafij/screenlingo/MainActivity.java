@@ -40,6 +40,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Before the pickers below save their first values.
+        boolean updated = WhatsNew.isFirstStartAfterUpdate(this);
         setContentView(R.layout.activity_main);
         EdgeToEdge.apply(this, findViewById(R.id.root), findViewById(R.id.header), findViewById(R.id.content));
         status = findViewById(R.id.status);
@@ -86,6 +88,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.packs).setOnClickListener(v -> startActivity(new Intent(this, PacksActivity.class)));
         findViewById(R.id.settings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        if (updated) startActivity(new Intent(this, WhatsNewActivity.class));
     }
 
     private void buildEngineChips() {

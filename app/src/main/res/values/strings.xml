@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ScreenLingo</string>
+    <string name="app_name">Reefora Translate</string>
     <string name="tile_label">Translate screen</string>
     <string name="channel_name">Screen translation</string>
     <string name="notification_text">Tap the bubble to translate what is on screen</string>
@@ -13,7 +13,7 @@
     <string name="stop_bubble">Stop bubble</string>
         <string name="status_on">Bubble is on · tap it on any screen</string>
     <string name="status_off">Bubble is off</string>
-    <string name="need_overlay">Allow ScreenLingo to display over other apps, then tap Start again.</string>
+    <string name="need_overlay">Allow Reefora Translate to display over other apps, then tap Start again.</string>
     <string name="need_overlay_short">Needs \"display over other apps\"</string>
     <string name="capture_denied">Screen capture permission was not granted.</string>
     <string name="no_text">No text found on screen</string>
@@ -21,7 +21,7 @@
     <string name="no_frame">No screen image yet. Try again.</string>
     <string name="working">Translating… (the first use of a language downloads its pack)</string>
     <string name="copied">Translation copied</string>
-    <string name="stopped">ScreenLingo stopped</string>
+    <string name="stopped">Reefora Translate stopped</string>
         <string name="download_failed">Download failed: %1$s</string>
     <string name="result_hint">Tap to close · Long-press to copy</string>
     <string name="help">Offline mode never sends anything off the phone and works without internet once the language packs are downloaded. Text recognition supports Latin, Chinese, Devanagari, Japanese and Korean scripts.</string>
@@ -47,8 +47,12 @@
     <string name="about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_body">Developed by Md. Hafijur Rahman\n\nGitHub: https://github.com/Hafij-DEU/live-translate\nLicense: MIT (see LICENSE in the repository)\n\nThis app was generated with AI. Developer support may not be available.</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="new_tag">NEW</string>
+    <string name="expand">Show changes</string>
+    <string name="collapse">Hide changes</string>
     <string name="licenses">Open-source licenses</string>
-    <string name="licenses_body">Google ML Kit (text recognition, translation, language identification): used under the ML Kit terms of service, https://developers.google.com/ml-kit/terms\n\nMaterial Icons glyphs (app icon, bubble and screen icons): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0\n\nOptional online engines: Google Translate (unofficial web endpoint, may stop working at any time), and the DeepL and Google Gemini APIs with your own key, each under its provider\'s terms.\n\nScreenLingo itself: MIT License, Copyright (c) Md. Hafijur Rahman.</string>
+    <string name="licenses_body">Google ML Kit (text recognition, translation, language identification): used under the ML Kit terms of service, https://developers.google.com/ml-kit/terms\n\nMaterial Icons glyphs (app icon, bubble and screen icons): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0\n\nOptional online engines: Google Translate (unofficial web endpoint, may stop working at any time), and the DeepL and Google Gemini APIs with your own key, each under its provider\'s terms.\n\nReefora Translate itself (formerly ScreenLingo): MIT License, Copyright (c) Md. Hafijur Rahman.</string>
     <string name="tagline">Translate anything on your screen</string>
     <string name="card_languages">Languages</string>
     <string name="swap">Swap languages</string>

@@ -1,13 +1,14 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="112" alt="ScreenLingo logo">
+<img src="docs/logo.svg" width="112" alt="Reefora Translate logo">
 
-# ScreenLingo
+# Reefora Translate
 
 **Translate anything on your Android screen, right where it is.**
 
-Tap the floating bubble in any app. ScreenLingo reads the text, translates it,<br>
-and paints the translation over the original, in the page's own colours.
+Tap the floating bubble in any app. Reefora Translate reads the text, translates it,<br>
+and paints the translation over the original, in the page's own colours.<br>
+Formerly ScreenLingo. Updates install over the old app and keep your settings, keys and language packs.
 
 [![Latest release](https://img.shields.io/github/v/release/Hafij-DEU/live-translate?style=flat-square&label=release&color=1565C0)](https://github.com/Hafij-DEU/live-translate/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Hafij-DEU/live-translate/total?style=flat-square&color=1565C0)](https://github.com/Hafij-DEU/live-translate/releases)
@@ -62,7 +63,7 @@ and paints the translation over the original, in the page's own colours.
 
 ## Quick start
 
-1. Open **ScreenLingo**.
+1. Open **Reefora Translate**.
 2. Pick **Translate from** (or keep *Auto-detect*) and **Translate to**.
 3. Pick the **Text recognition script** for the text you'll read. Choosing a source language selects it for you.
 4. Pick a **Translation engine**. *Offline* works immediately; online engines are explained [below](#translation-engines).
@@ -80,9 +81,9 @@ The blue bubble now floats above every app.
 | Tap the translation | Closes it; the bubble returns. |
 | Long-press the translation | Copies all translated text. |
 | Drag the bubble | Moves it. |
-| Long-press the bubble | Stops ScreenLingo. |
+| Long-press the bubble | Stops Reefora Translate. |
 | Quick Settings tile | Starts the bubble, or translates if it's already running. |
-| Notification → **Translate** / **Stop** | Translates the screen / stops ScreenLingo. |
+| Notification → **Translate** / **Stop** | Translates the screen / stops Reefora Translate. |
 
 > [!TIP]
 > Add the tile from Quick Settings → edit (pencil) → drag **Translate screen** into your tiles.
@@ -99,7 +100,7 @@ Choose one under **Translation engine** in the app.
 | **Gemini AI** | ★★★★ | A few seconds | ✓ | ✓ | Free tier available |
 
 > [!IMPORTANT]
-> If an online engine fails (no connection, bad key, rate limit, unsupported language), ScreenLingo shows the reason and **falls back to the offline engine automatically**, so you always get a translation.
+> If an online engine fails (no connection, bad key, rate limit, unsupported language), Reefora Translate shows the reason and **falls back to the offline engine automatically**, so you always get a translation.
 
 <details>
 <summary><b>Offline (ML Kit)</b>: default, private</summary>
@@ -116,7 +117,7 @@ The models are compact, so translations can be literal or occasionally wrong.
 
 Uses Google Translate's public web endpoint (the one used by Google's Chrome extension). No key or account is needed.
 
-The endpoint is unofficial, so Google may rate-limit or change it without notice. ScreenLingo falls back to offline when that happens.
+The endpoint is unofficial, so Google may rate-limit or change it without notice. Reefora Translate falls back to offline when that happens.
 </details>
 
 <details>
@@ -124,7 +125,7 @@ The endpoint is unofficial, so Google may rate-limit or change it without notice
 
 1. Create a free account at <https://www.deepl.com/pro-api>.
 2. Copy your **Authentication Key**.
-3. In ScreenLingo, open **Settings**, paste it into **DeepL** and tap **Save**.
+3. In Reefora Translate, open **Settings**, paste it into **DeepL** and tap **Save**.
 
 Free keys end in `:fx` and use DeepL's free API; other keys use the Pro API automatically. DeepL supports fewer target languages than ML Kit; unsupported ones fall back to offline.
 </details>
@@ -135,7 +136,7 @@ Free keys end in `:fx` and use DeepL's free API; other keys use the Pro API auto
 Gemini receives every text block on the screen at once, so it translates with full context, picks the right meaning for single words, and quietly fixes OCR mistakes.
 
 1. Get a free API key at <https://aistudio.google.com/apikey>.
-2. In ScreenLingo, open **Settings**, paste it into **Gemini** and tap **Save**.
+2. In Reefora Translate, open **Settings**, paste it into **Gemini** and tap **Save**.
 3. *(Optional)* Set **Gemini model**. The default is `gemini-flash-latest`; any Gemini API model name works, for example `gemini-2.5-flash`.
 </details>
 
@@ -144,7 +145,7 @@ Gemini receives every text block on the screen at once, so it translates with fu
 
 ## Language support
 
-ScreenLingo works in two steps, reading and translating, and each step supports a different set of languages.
+Reefora Translate works in two steps, reading and translating, and each step supports a different set of languages.
 
 ### Reading text (OCR)
 
@@ -187,14 +188,14 @@ Afrikaans · Albanian · Arabic · Belarusian · Bengali · Bulgarian · Catalan
 | **Notifications** *(optional)* | Shows the ongoing notification with Translate and Stop buttons. |
 | **Internet** | Downloads offline language packs and reaches online engines. |
 
-ScreenLingo does **not** use accessibility services, does **not** read your notifications, and does **not** run while the bubble is stopped.
+Reefora Translate does **not** use accessibility services, does **not** read your notifications, and does **not** run while the bubble is stopped.
 
 ## Privacy
 
 - **Screenshots never leave the phone.** Each capture is processed in memory for text recognition and then discarded; nothing is saved.
 - **Offline engine:** nothing is sent anywhere.
 - **Online engines:** only the *recognised text* is sent, to the provider you chose (Google, DeepL or Google Gemini), under that provider's terms.
-- No analytics, no ads, no accounts, no ScreenLingo servers.
+- No analytics, no ads, no accounts, no Reefora Translate servers.
 
 > [!WARNING]
 > Use the offline engine on screens showing passwords, messages or other sensitive text. The online engines send the text they read to a third-party service.
@@ -318,7 +319,7 @@ Plain Java on the Android framework, with no AndroidX UI libraries. The only dep
 <details>
 <summary><b>The bubble disappeared</b></summary>
 
-Android ends screen capture when the phone locks and when the app is updated. Open ScreenLingo and tap **Start floating bubble** again.
+Android ends screen capture when the phone locks and when the app is updated. Open Reefora Translate and tap **Start floating bubble** again.
 </details>
 
 <details>
@@ -373,7 +374,7 @@ Enable **Settings → Additional settings → Developer options → Install via 
 
 ## License and privacy
 
-ScreenLingo is released under the [MIT License](LICENSE). See [PRIVACY.md](PRIVACY.md) for what data stays on the device. Developed by Md. Hafijur Rahman. This app was generated with AI; developer support may not be available.
+Reefora Translate is released under the [MIT License](LICENSE). See [PRIVACY.md](PRIVACY.md) for what data stays on the device. Developed by Md. Hafijur Rahman. This app was generated with AI; developer support may not be available.
 
 ## Credits
 

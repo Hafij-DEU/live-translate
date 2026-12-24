@@ -14,7 +14,7 @@ final class Prefs {
 
     private Prefs() {}
 
-    private static SharedPreferences store(Context c) {
+    static SharedPreferences store(Context c) {
         return c.getSharedPreferences("settings", Context.MODE_PRIVATE);
     }
 

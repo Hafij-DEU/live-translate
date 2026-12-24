@@ -177,7 +177,7 @@ public class TranslateService extends Service {
         }, main);
         Rect bounds = screenBounds();
         reader = newReader(bounds.width(), bounds.height());
-        display = projection.createVirtualDisplay("ScreenLingo", bounds.width(), bounds.height(), densityDpi(),
+        display = projection.createVirtualDisplay("Reefora Translate", bounds.width(), bounds.height(), densityDpi(),
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, capture);
         showBubble();
         QuickTile.refresh(this);

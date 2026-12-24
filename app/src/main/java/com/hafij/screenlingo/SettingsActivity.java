@@ -2,6 +2,7 @@ package com.hafij.screenlingo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.PasswordTransformationMethod;
 import android.text.util.Linkify;
@@ -47,13 +48,9 @@ public class SettingsActivity extends Activity {
                 })
                 .show());
 
-        String version = "";
-        try {
-            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-        } catch (Exception ignored) {
-        }
         TextView versionView = findViewById(R.id.version);
-        versionView.setText(getString(R.string.app_name) + " " + getString(R.string.about_version, version));
+        versionView.setText(getString(R.string.app_name) + " " + getString(R.string.about_version, WhatsNew.version(this)));
+        findViewById(R.id.whats_new).setOnClickListener(v -> startActivity(new Intent(this, WhatsNewActivity.class)));
         findViewById(R.id.licenses).setOnClickListener(v -> showLicenses());
     }
 

@@ -126,7 +126,7 @@ final class OnlineTranslator {
 
     private static List<String> deepl(String key, String source, String target, List<String> texts)
             throws IOException, JSONException {
-        if (key.isEmpty()) throw new IOException("add a DeepL API key in ScreenLingo settings");
+        if (key.isEmpty()) throw new IOException("add a DeepL API key in Reefora Translate settings");
         String host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
         List<String> out = new ArrayList<>();
         for (int start = 0; start < texts.size(); start += DEEPL_CHUNK_ITEMS) {
@@ -162,7 +162,7 @@ final class OnlineTranslator {
 
     private static List<String> gemini(String key, String model, String source, String target, List<String> texts)
             throws IOException, JSONException {
-        if (key.isEmpty()) throw new IOException("add a Gemini API key in ScreenLingo settings");
+        if (key.isEmpty()) throw new IOException("add a Gemini API key in Reefora Translate settings");
         String targetName = englishName(target);
         String from = source == null ? "whatever language each string is written in" : englishName(source);
         String prompt = "Translate text read by OCR from a phone screen into " + targetName + ".\n"

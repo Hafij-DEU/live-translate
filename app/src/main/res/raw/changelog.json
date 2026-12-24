@@ -1,0 +1,38 @@
+[
+  {
+    "version": "0.4.0",
+    "date": "2026-12-24",
+    "changes": [
+      ["New", "ScreenLingo is now called Reefora Translate."],
+      ["New", "This What's new page opens once after an update. You find it again in Settings, under About."],
+      ["Improved", "The icon you know stays, with a small coral added."],
+      ["Improved", "Nothing to set up again: your languages, language packs and API keys stay as they are."]
+    ]
+  },
+  {
+    "version": "0.3.2",
+    "date": "2026-11-22",
+    "changes": [
+      ["Fixed", "The app no longer crashes when its permission to show over other apps is taken away. It tells you instead."],
+      ["Fixed", "Scanning works again after a single failed screen capture."]
+    ]
+  },
+  {
+    "version": "0.3.1",
+    "date": "2026-10-31",
+    "changes": [
+      ["New", "A colourful look in light and dark, with a button that swaps the two languages."],
+      ["New", "Language packs page: download or remove languages, search, and download on Wi-Fi only."],
+      ["New", "Settings page with your API keys and the About section."],
+      ["Improved", "Scans are faster, and repeated text is translated at once."],
+      ["Improved", "DeepL and Gemini keys are stored encrypted on the phone."]
+    ]
+  },
+  {
+    "version": "0.2.4",
+    "date": "2026-10-26",
+    "changes": [
+      ["Fixed", "The Google Translate engine is available again."]
+    ]
+  }
+]

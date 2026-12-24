@@ -201,6 +201,14 @@
                     android:textSize="14sp" />
 
                 <Button
+                    android:id="@+id/whats_new"
+                    style="@style/SmallButton"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/btn_accent"
+                    android:text="@string/whats_new"
+                    android:textColor="@color/on_accent" />
+
+                <Button
                     android:id="@+id/licenses"
                     style="@style/SmallButton"
                     android:layout_marginTop="14dp"
