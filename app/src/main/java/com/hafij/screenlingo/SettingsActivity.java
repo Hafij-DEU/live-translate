@@ -8,6 +8,7 @@ import android.text.method.PasswordTransformationMethod;
 import android.text.util.Linkify;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +48,12 @@ public class SettingsActivity extends Activity {
                     Toast.makeText(this, R.string.keys_cleared, Toast.LENGTH_SHORT).show();
                 })
                 .show());
+
+        Switch count = findViewById(R.id.count_device);
+        count.setText(DeviceCount.SETTING);
+        count.setChecked(DeviceCount.enabled(this));
+        count.setOnCheckedChangeListener((v, on) -> DeviceCount.setEnabled(this, on));
+        this.<TextView>findViewById(R.id.count_device_hint).setText(DeviceCount.SETTING_HINT);
 
         TextView versionView = findViewById(R.id.version);
         versionView.setText(getString(R.string.app_name) + " " + getString(R.string.about_version, WhatsNew.version(this)));

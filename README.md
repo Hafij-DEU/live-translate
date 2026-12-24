@@ -29,7 +29,7 @@ Formerly ScreenLingo. Updates install over the old app and keep your settings, k
 |---|---|
 | 🫧 **One tap, any app** | A floating bubble, a Quick Settings tile and a notification button all translate the current screen. |
 | 🎨 **In-place overlay** | Each translation sits exactly over the text it replaces, on the same background colour, with readable contrast. |
-| 🔒 **Private by default** | Text recognition and the default translator run on the phone. Nothing leaves the device unless you pick an online engine. |
+| 🔒 **Private by default** | Text recognition and the default translator run on the phone. No text or image leaves the device unless you pick an online engine. |
 | 🧠 **Four engines** | Offline ML Kit (default), Google Translate, DeepL or Gemini AI, with automatic fallback to offline if an online engine fails. |
 | 🔎 **Auto-detect** | Detects the screen's language from its main text, ignoring short buttons and labels. |
 | 🚫 **No catch** | No ads, no tracking, no accounts, no in-app purchases. |
@@ -105,7 +105,7 @@ Choose one under **Translation engine** in the app.
 <details>
 <summary><b>Offline (ML Kit)</b>: default, private</summary>
 
-Translation runs entirely on the phone with Google ML Kit's on-device models. Nothing leaves the device.
+Translation runs entirely on the phone with Google ML Kit's on-device models. No text or image leaves the device.
 
 Each language other than English needs a ~30 MB language pack. Packs download automatically the first time a language is used, or ahead of time with **Download offline language packs**. After that, translation works with no connection at all.
 
@@ -193,9 +193,9 @@ Reefora Translate does **not** use accessibility services, does **not** read you
 ## Privacy
 
 - **Screenshots never leave the phone.** Each capture is processed in memory for text recognition and then discarded; nothing is saved.
-- **Offline engine:** nothing is sent anywhere.
+- **Offline engine:** no text or image is sent anywhere.
 - **Online engines:** only the *recognised text* is sent, to the provider you chose (Google, DeepL or Google Gemini), under that provider's terms.
-- No analytics, no ads, no accounts, no Reefora Translate servers.
+- No ads, no accounts, no tracking. Once a day the app counts this device with a code that changes every month; **Settings › Count this device** turns it off. Details: [PRIVACY.md](PRIVACY.md).
 
 > [!WARNING]
 > Use the offline engine on screens showing passwords, messages or other sensitive text. The online engines send the text they read to a third-party service.

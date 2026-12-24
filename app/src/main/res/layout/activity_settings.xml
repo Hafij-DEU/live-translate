@@ -200,6 +200,23 @@
                     android:textColorLink="@color/accent"
                     android:textSize="14sp" />
 
+                <Switch
+                    android:id="@+id/count_device"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/count_device_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.15"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
                 <Button
                     android:id="@+id/whats_new"
                     style="@style/SmallButton"

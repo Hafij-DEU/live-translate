@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         // Before the pickers below save their first values.
         boolean updated = WhatsNew.isFirstStartAfterUpdate(this);
+        DeviceCount.start(this);
         setContentView(R.layout.activity_main);
         EdgeToEdge.apply(this, findViewById(R.id.root), findViewById(R.id.header), findViewById(R.id.content));
         status = findViewById(R.id.status);
