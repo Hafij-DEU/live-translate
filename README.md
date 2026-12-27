@@ -59,7 +59,7 @@ Formerly ScreenLingo. Updates install over the old app and keep your settings, k
 > Requires **Android 10 (API 29) or newer** on an **arm64-v8a** or **x86_64** device.
 
 > [!TIP]
-> To update, install the new APK over the old one. Settings and language packs are kept. The bubble stops during the update, so start it again afterwards.
+> The app tells you when a new version is out. To update, install the new APK over the old one. Settings and language packs are kept. The bubble stops during the update, so start it again afterwards.
 
 ## Quick start
 
@@ -186,7 +186,7 @@ Afrikaans · Albanian · Arabic · Belarusian · Bengali · Bulgarian · Catalan
 | **Screen capture** (MediaProjection) | Captures the screen when you tap the bubble. Android asks each time the bubble starts. |
 | **Foreground service** | Keeps the capture session alive while you use other apps. |
 | **Notifications** *(optional)* | Shows the ongoing notification with Translate and Stop buttons. |
-| **Internet** | Downloads offline language packs and reaches online engines. |
+| **Internet** | Downloads offline language packs, reaches online engines, counts this device and looks for new versions. |
 
 Reefora Translate does **not** use accessibility services, does **not** read your notifications, and does **not** run while the bubble is stopped.
 
@@ -195,7 +195,7 @@ Reefora Translate does **not** use accessibility services, does **not** read you
 - **Screenshots never leave the phone.** Each capture is processed in memory for text recognition and then discarded; nothing is saved.
 - **Offline engine:** no text or image is sent anywhere.
 - **Online engines:** only the *recognised text* is sent, to the provider you chose (Google, DeepL or Google Gemini), under that provider's terms.
-- No ads, no accounts, no tracking. Once a day the app counts this device with a code that changes every month; **Settings › Count this device** turns it off. Details: [PRIVACY.md](PRIVACY.md).
+- No ads, no accounts, no tracking. Once a day the app counts this device with a code that changes every month; **Settings › Count this device** turns it off. Once a day it also looks for a new version; **Settings › Check for new versions** turns that off. Details: [PRIVACY.md](PRIVACY.md).
 
 > [!WARNING]
 > Use the offline engine on screens showing passwords, messages or other sensitive text. The online engines send the text they read to a third-party service.
@@ -252,6 +252,7 @@ gradle assembleDebug
 ```
 
 The output is `app/build/outputs/apk/debug/app-debug.apk`, signed with the Android debug key.
+`gradle testDebugUnitTest` runs the tests.
 
 <details>
 <summary><b>Signed release build</b></summary>
@@ -309,6 +310,7 @@ app/src/main/java/com/hafij/screenlingo/
 ├── Languages.java           Language list, display names, OCR script hints
 ├── KeyVault.java            Android Keystore encryption for API keys
 ├── EdgeToEdge.java          System bar insets
+├── UpdateCheck.java         Daily look for a new version and its pop-up
 └── Prefs.java               Settings storage
 ```
 

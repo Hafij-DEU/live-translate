@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.PasswordTransformationMethod;
 import android.text.util.Linkify;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Switch;
@@ -17,6 +18,7 @@ public class SettingsActivity extends Activity {
     private EditText deeplKey;
     private EditText geminiKey;
     private EditText geminiModel;
+    private AlertDialog updateDialog;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -55,6 +57,11 @@ public class SettingsActivity extends Activity {
         count.setOnCheckedChangeListener((v, on) -> DeviceCount.setEnabled(this, on));
         this.<TextView>findViewById(R.id.count_device_hint).setText(DeviceCount.SETTING_HINT);
 
+        Switch updates = findViewById(R.id.check_updates);
+        updates.setChecked(UpdateCheck.enabled(this));
+        updates.setOnCheckedChangeListener((v, on) -> UpdateCheck.setEnabled(this, on));
+        findViewById(R.id.check_now).setOnClickListener(v -> checkNow((Button) v));
+
         TextView versionView = findViewById(R.id.version);
         versionView.setText(getString(R.string.app_name) + " " + getString(R.string.about_version, WhatsNew.version(this)));
         findViewById(R.id.whats_new).setOnClickListener(v -> startActivity(new Intent(this, WhatsNewActivity.class)));
@@ -65,6 +72,29 @@ public class SettingsActivity extends Activity {
     protected void onPause() {
         super.onPause();
         saveKeys();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (updateDialog != null) updateDialog.dismiss();
+        super.onDestroy();
+    }
+
+    private void checkNow(Button button) {
+        button.setEnabled(false);
+        button.setText(R.string.update_checking);
+        UpdateCheck.checkNow(this, release -> {
+            if (isFinishing() || isDestroyed()) return;
+            button.setEnabled(true);
+            button.setText(R.string.update_check_now);
+            if (release != null) updateDialog = UpdateCheck.show(this, release);
+            else Toast.makeText(this, R.string.update_none, Toast.LENGTH_SHORT).show();
+        }, () -> {
+            if (isFinishing() || isDestroyed()) return;
+            button.setEnabled(true);
+            button.setText(R.string.update_check_now);
+            Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+        });
     }
 
     private boolean saveKeys() {

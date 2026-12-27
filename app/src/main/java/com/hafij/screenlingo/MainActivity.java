@@ -1,6 +1,7 @@
 package com.hafij.screenlingo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -36,6 +37,7 @@ public class MainActivity extends Activity {
     private TextView packsCount;
     private List<String> sources;
     private List<String> targets;
+    private AlertDialog updateDialog;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -43,6 +45,7 @@ public class MainActivity extends Activity {
         // Before the pickers below save their first values.
         boolean updated = WhatsNew.isFirstStartAfterUpdate(this);
         DeviceCount.start(this);
+        UpdateCheck.start(this);
         setContentView(R.layout.activity_main);
         EdgeToEdge.apply(this, findViewById(R.id.root), findViewById(R.id.header), findViewById(R.id.content));
         status = findViewById(R.id.status);
@@ -162,6 +165,31 @@ public class MainActivity extends Activity {
         RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class)
                 .addOnSuccessListener(models -> packsCount.setText(
                         getString(R.string.packs_count, PacksActivity.codes(models).size())));
+    }
+
+    /** What's new and the other screens lie on top of this one, so the pop-up waits until this one is back. */
+    @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        if (!isFinishing()) UpdateCheck.setHomeInFront(this::offerUpdate);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        UpdateCheck.setHomeInFront(null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (updateDialog != null) updateDialog.dismiss();
+        super.onDestroy();
+    }
+
+    private void offerUpdate() {
+        if (updateDialog == null || !updateDialog.isShowing()) {
+            updateDialog = UpdateCheck.show(this, UpdateCheck.pending());
+        }
     }
 
     private void updateStatus() {
