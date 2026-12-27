@@ -2,6 +2,7 @@ package com.hafij.screenlingo;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -11,15 +12,25 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 public class UpdateCheckTest {
     private static final String OWN = "https://github.com/Hafij-DEU/live-translate/releases/";
     private static final String APK = OWN + "download/v1.10.0/ScreenLingo-1.10.0.apk";
+    private static final String SHA = "0123456789abcdef".repeat(4);
     private static final long DAY = 24 * 3600_000L;
 
     private static UpdateCheck.Release release(String... assets) throws IOException {
-        return new UpdateCheck.Release("v1.10.0", false, "## Changes\r\n- **New:** a `thing`\r\ntext\n* two", Arrays.asList(assets));
+        Map<String, String> digests = new HashMap<>();
+        for (String asset : assets) digests.put(asset, "sha256:" + SHA.toUpperCase(Locale.ROOT));
+        return release(digests);
+    }
+
+    private static UpdateCheck.Release release(Map<String, String> assets) throws IOException {
+        return new UpdateCheck.Release("v1.10.0", false, "## Changes\r\n- **New:** a `thing`\r\ntext\n* two", assets);
     }
 
     @Test
@@ -36,12 +47,18 @@ public class UpdateCheckTest {
     @Test
     public void onlyThisAppsOwnApkIsTaken() throws IOException {
         assertEquals(APK, release(OWN + "download/v1.10.0/SHA256SUMS", APK).url);
+        assertEquals(SHA, release(APK).sha256);
+        for (String digest : new String[]{"", "sha256:12", "sha512:" + SHA}) {
+            UpdateCheck.Release r = release(Collections.singletonMap(APK, digest));
+            assertNull("without a hash nothing is installed", r.sha256);
+            assertEquals(OWN + "tag/v1.10.0", r.url);
+        }
         for (String other : new String[]{
                 "https://example.com/ScreenLingo-1.10.0.apk",
                 "https://github.com/Other/live-translate/releases/download/v1.10.0/ScreenLingo-1.10.0.apk",
                 OWN + "download/v1.10.0/other.apk"}) {
             UpdateCheck.Release r = release(other);
-            assertFalse(r.isApk);
+            assertNull(r.sha256);
             assertEquals(OWN + "tag/v1.10.0", r.url);
         }
     }
@@ -50,14 +67,14 @@ public class UpdateCheckTest {
     public void notesAreTheBulletLines() throws IOException {
         assertEquals(Arrays.asList("New: a thing", "two"), release().notes);
         String many = String.join("\n", Collections.nCopies(20, "- line"));
-        assertEquals(8, new UpdateCheck.Release("v1.0.0", false, many, Collections.emptyList()).notes.size());
+        assertEquals(8, new UpdateCheck.Release("v1.0.0", false, many, Collections.emptyMap()).notes.size());
     }
 
     @Test
     public void unfinishedReleasesAndStrangeTagsAreRefused() {
-        assertThrows(IOException.class, () -> new UpdateCheck.Release("v2.0.0", true, "", Collections.emptyList()));
+        assertThrows(IOException.class, () -> new UpdateCheck.Release("v2.0.0", true, "", Collections.emptyMap()));
         for (String tag : new String[]{"", "nightly", "v1/../.."}) {
-            assertThrows(IOException.class, () -> new UpdateCheck.Release(tag, false, "", Collections.emptyList()));
+            assertThrows(IOException.class, () -> new UpdateCheck.Release(tag, false, "", Collections.emptyMap()));
         }
     }
 

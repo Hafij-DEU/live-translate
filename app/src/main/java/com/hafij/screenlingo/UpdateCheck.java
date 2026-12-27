@@ -18,7 +18,10 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -28,7 +31,7 @@ import java.util.regex.Pattern;
 /**
  * Looks for a newer version once a day and offers it in a pop-up. The developer's server is asked first: it
  * asks GitHub with its own key, so GitHub's limit of 60 checks an hour does not apply. GitHub itself is the
- * fallback. The app downloads nothing: the main button opens the APK's address in the browser.
+ * fallback. Update downloads and installs exactly the release shown (see {@link UpdateInstall}).
  * The "Check for new versions" setting turns the daily look off.
  */
 final class UpdateCheck {
@@ -56,18 +59,21 @@ final class UpdateCheck {
     static final class Release {
         final String version;
         final List<String> notes;
-        /** The APK, or the release page when the release has none. */
+        /** The APK, or the release page when there is no APK that can be checked. */
         final String url;
-        final boolean isApk;
+        /** The APK's hash from GitHub; null when url is the release page. */
+        final String sha256;
 
         /** Throws when the answer is not a finished release. */
-        Release(String tag, boolean unfinished, String body, List<String> assets) throws IOException {
+        Release(String tag, boolean unfinished, String body, Map<String, String> assets) throws IOException {
             if (unfinished || !VERSION.matcher(tag).matches()) throw new IOException("the answer is not a release");
             version = tag.startsWith("v") ? tag.substring(1) : tag;
             // Only this app's own release page: any other address in the answer is ignored.
             String apk = PAGE + "download/" + tag + "/ScreenLingo-" + version + ".apk";
-            isApk = assets.contains(apk);
-            url = isApk ? apk : PAGE + "tag/" + tag;
+            String digest = assets.get(apk);
+            boolean known = digest != null && digest.matches("sha256:[0-9a-fA-F]{64}");
+            sha256 = known ? digest.substring(7).toLowerCase(Locale.ROOT) : null;
+            url = known ? apk : PAGE + "tag/" + tag;
             notes = new ArrayList<>();
             for (String line : body.split("\\r?\\n")) {
                 Matcher m = BULLET.matcher(line);
@@ -188,11 +194,11 @@ final class UpdateCheck {
     }
 
     private static Release parse(JSONObject json) throws IOException {
-        List<String> assets = new ArrayList<>();
+        Map<String, String> assets = new HashMap<>(); // address and digest
         JSONArray list = json.optJSONArray("assets");
         for (int i = 0; list != null && i < list.length(); i++) {
             JSONObject asset = list.optJSONObject(i);
-            if (asset != null) assets.add(asset.optString("browser_download_url"));
+            if (asset != null) assets.put(asset.optString("browser_download_url"), asset.optString("digest"));
         }
         return new Release(json.optString("tag_name"), json.optBoolean("draft") || json.optBoolean("prerelease"),
                 json.optString("body"), assets);
@@ -211,15 +217,24 @@ final class UpdateCheck {
                     pending = null;
                 })
                 .setNegativeButton(R.string.update_later, (d, w) -> pending = null)
-                .setPositiveButton(release.isApk ? R.string.download : R.string.update_open_page, (d, w) -> {
+                .setPositiveButton(release.sha256 != null ? R.string.update_install : R.string.update_open_page, (d, w) -> {
                     pending = null;
-                    try {
-                        a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(release.url)));
-                    } catch (RuntimeException e) {
-                        Toast.makeText(a, R.string.no_browser, Toast.LENGTH_LONG).show();
-                    }
+                    if (release.sha256 != null) UpdateInstall.start(a, release.url, release.sha256);
+                    else open(a, release.url);
                 })
                 .setOnCancelListener(d -> pending = null)
                 .show();
+    }
+
+    static void openPage(Activity a) {
+        open(a, PAGE + "latest");
+    }
+
+    private static void open(Activity a, String url) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (RuntimeException e) {
+            Toast.makeText(a, R.string.no_browser, Toast.LENGTH_LONG).show();
+        }
     }
 }

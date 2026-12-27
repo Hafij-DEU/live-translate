@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private List<String> sources;
     private List<String> targets;
     private AlertDialog updateDialog;
+    private final UpdateProgress updateProgress = new UpdateProgress(this);
 
     @Override
     protected void onCreate(Bundle state) {
@@ -171,13 +172,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onPostResume() {
         super.onPostResume();
-        if (!isFinishing()) UpdateCheck.setHomeInFront(this::offerUpdate);
+        updateProgress.resume();
+        if (!isFinishing() && !UpdateInstall.busy()) UpdateCheck.setHomeInFront(this::offerUpdate);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         UpdateCheck.setHomeInFront(null);
+        updateProgress.pause();
     }
 
     @Override

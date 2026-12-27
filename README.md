@@ -59,7 +59,7 @@ Formerly ScreenLingo. Updates install over the old app and keep your settings, k
 > Requires **Android 10 (API 29) or newer** on an **arm64-v8a** or **x86_64** device.
 
 > [!TIP]
-> The app tells you when a new version is out. To update, install the new APK over the old one. Settings and language packs are kept. The bubble stops during the update, so start it again afterwards.
+> The app tells you when a new version is out. Press **Update** and confirm on Android's install screen; the first time, Android asks you to allow the app to install apps. You can also install the new APK over the old one yourself. Settings and language packs are kept. The bubble stops during the update, so start it again afterwards.
 
 ## Quick start
 
@@ -186,7 +186,8 @@ Afrikaans · Albanian · Arabic · Belarusian · Bengali · Bulgarian · Catalan
 | **Screen capture** (MediaProjection) | Captures the screen when you tap the bubble. Android asks each time the bubble starts. |
 | **Foreground service** | Keeps the capture session alive while you use other apps. |
 | **Notifications** *(optional)* | Shows the ongoing notification with Translate and Stop buttons. |
-| **Internet** | Downloads offline language packs, reaches online engines, counts this device and looks for new versions. |
+| **Internet** | Downloads offline language packs, reaches online engines, counts this device, looks for new versions and downloads them. |
+| **Install apps** *(optional)* | Installs a new version of this app when you press Update. Android asks before each one. |
 
 Reefora Translate does **not** use accessibility services, does **not** read your notifications, and does **not** run while the bubble is stopped.
 

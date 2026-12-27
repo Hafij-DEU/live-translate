@@ -93,7 +93,14 @@
     <string name="update_later">Later</string>
     <string name="update_open_page">Open download page</string>
     <string name="update_setting">Check for new versions</string>
-    <string name="update_setting_hint">Once a day; a new version installs only when you press Download and open it.</string>
+    <string name="update_setting_hint">Once a day; a new version installs only when you press Update.</string>
+    <string name="update_install">Update</string>
+    <string name="update_installing">Updating Reefora Translate</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+    <string name="update_confirm">Confirm the update on Android\'s install screen.</string>
+    <string name="update_not_installed">The update was not installed</string>
+    <string name="update_close">Close</string>
     <string name="update_check_now">Check now</string>
     <string name="update_checking">Checking…</string>
     <string name="update_none">Reefora Translate is up to date</string>

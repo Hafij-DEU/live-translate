@@ -19,6 +19,7 @@ public class SettingsActivity extends Activity {
     private EditText geminiKey;
     private EditText geminiModel;
     private AlertDialog updateDialog;
+    private final UpdateProgress updateProgress = new UpdateProgress(this);
 
     @Override
     protected void onCreate(Bundle state) {
@@ -69,8 +70,15 @@ public class SettingsActivity extends Activity {
     }
 
     @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        updateProgress.resume();
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        updateProgress.pause();
         saveKeys();
     }
 
