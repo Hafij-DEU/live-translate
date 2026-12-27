@@ -23,6 +23,8 @@ Formerly ScreenLingo. Updates install over the old app and keep your settings, k
 
 ---
 
+<p align="center"><img src="docs/screenshots/phone.webp" width="300" alt="Reefora Translate: languages and translation engine"></p>
+
 ## Highlights
 
 |  |  |
